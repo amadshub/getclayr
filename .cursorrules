@@ -1,0 +1,174 @@
+# Clayr Prototype - Cursor AI Rules
+
+This is a Next.js 14 prototype for an AI-powered workflow platform called Clayr.
+
+## Project Context
+
+- **Framework**: Next.js 14 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS (no custom CSS files)
+- **UI Library**: React 18 with hooks
+- **Icons**: Lucide React
+- **State Management**: React useState and useRef (no Redux/Zustand)
+
+## Code Style Preferences
+
+### TypeScript
+- Use explicit types for props and function parameters
+- Prefer interfaces over types for component props
+- Use type inference where obvious
+
+### React Components
+- Functional components only (no class components)
+- Use hooks (useState, useEffect, useRef, useMemo)
+- Keep components focused and single-purpose
+- Extract reusable logic into custom hooks
+
+### Tailwind CSS
+- Use Tailwind utility classes exclusively
+- No inline styles or CSS-in-JS
+- Use design system values:
+  - Primary: blue-600, blue-700
+  - Success: emerald-500, emerald-600
+  - Text: gray-500 to gray-900
+  - Spacing: Follow Tailwind's 4px scale
+- Responsive: Use sm:, md:, lg: breakpoints
+
+### File Organization
+- Components in `app/components/`
+- Pages in `app/` directory (App Router)
+- Group related components together
+- One component per file for major components
+
+## Current Architecture
+
+### Main Component: ClayrApp
+- Manages all application state
+- Handles routing via switch statement
+- Controls authentication state
+- Manages dropdowns and menus
+
+### State Structure
+```typescript
+- isAuthenticated: boolean
+- currentRoute: { view: string, id: string | null }
+- showUserMenu: boolean
+- showCredits: boolean
+- showNewMenu: boolean
+```
+
+### Available Views
+- Home (file management)
+- Workbook (individual file view)
+- Signals, Campaigns, Claygents (placeholder)
+- Exports, Trash (placeholder)
+- Settings
+
+## Patterns to Follow
+
+### Adding New Features
+1. Create component in `app/components/`
+2. Add case to `renderContent()` in ClayrApp
+3. Add SidebarLink if needed for navigation
+4. Use existing Button, input styling patterns
+
+### State Updates
+- Use useState for component state
+- Use useRef for DOM references
+- Use useMemo for expensive computations
+- Use useEffect for side effects (event listeners)
+
+### Styling New Components
+- Follow existing component patterns
+- Use consistent spacing (p-4, p-6, p-8)
+- Use consistent rounded corners (rounded-lg, rounded-xl)
+- Use consistent shadows (shadow-sm, shadow-lg)
+- Maintain responsive breakpoints
+
+## What NOT to Do
+
+❌ Don't add new dependencies without discussing
+❌ Don't use class components
+❌ Don't write custom CSS (use Tailwind)
+❌ Don't use inline styles
+❌ Don't create CSS modules
+❌ Don't use any instead of proper types
+❌ Don't add state management libraries yet
+
+## Authentication Note
+
+Current auth is **simulated**. Any email/password works for demo purposes.
+When adding real auth:
+- Consider NextAuth.js or Clerk
+- Update SignInForm component
+- Add proper session management
+- Add protected route logic
+
+## Data Note
+
+All data is currently **dummy/static data**.
+When connecting to real backend:
+- Create API routes in `app/api/`
+- Add loading states
+- Add error handling
+- Add data validation
+- Consider adding React Query
+
+## When Generating Code
+
+### Prefer This:
+- Functional components with TypeScript
+- Tailwind for all styling
+- Explicit types for props
+- Clear, descriptive variable names
+- Comments for complex logic
+
+### Example:
+```typescript
+interface ButtonProps {
+  label: string;
+  onClick: () => void;
+  variant?: 'primary' | 'secondary';
+}
+
+const Button: React.FC<ButtonProps> = ({ label, onClick, variant = 'primary' }) => {
+  return (
+    <button
+      onClick={onClick}
+      className={`px-4 py-2 rounded-lg ${variant === 'primary' ? 'bg-blue-600' : 'bg-gray-200'}`}
+    >
+      {label}
+    </button>
+  );
+};
+```
+
+## Testing & Quality
+
+- Run `npm run lint` before committing
+- Test in Chrome, Firefox, Safari
+- Test responsive design
+- Verify TypeScript has no errors
+- Check accessibility (keyboard navigation, screen readers)
+
+## Git Commit Messages
+
+Use conventional commits:
+- `feat:` New features
+- `fix:` Bug fixes
+- `style:` Styling changes
+- `refactor:` Code refactoring
+- `docs:` Documentation
+- `chore:` Maintenance
+
+Example: `feat: add delete button to file table`
+
+## Remember
+
+This is a **prototype** meant to demonstrate UI/UX. It's meant to be:
+- Visually polished
+- Functionally complete (for demo)
+- Easy to extend
+- Well-documented
+
+Not yet production-ready (needs real auth, backend, error handling, testing).
